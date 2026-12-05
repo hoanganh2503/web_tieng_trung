@@ -1,0 +1,125 @@
+/* Chế độ tối: sửa các chỗ còn dùng màu sáng cứng (nền kem, chữ nâu) làm chữ khó đọc hoặc lệch tông.
+   Nạp sau cùng. Chỉ áp dụng khi html[data-theme="dark"]. Bảng màu tối: nền #1d2033, thẻ #292d45, chữ #f4f1fb, chữ phụ #b3b8d4. */
+html[data-theme="dark"] {
+  --dk-raise: rgba(255, 255, 255, .06);   /* ô nổi trên thẻ */
+  --dk-raise2: rgba(255, 255, 255, .1);   /* chip, nút mờ */
+  --dk-edge: rgba(255, 255, 255, .1);
+  --dk-chip: #3a3f60;                     /* ô số, ô biểu tượng */
+  --dk-warm1: #4a3a3f; --dk-warm2: #57422f; --dk-warm3: #5f4630;   /* thẻ tiêu đề ấm (giống thanh chào ở Trang chủ) */
+  --dk-gold: #f3b04c; --dk-gold-fg: #ffd89a;
+  --dk-acc: #e3a13f; --dk-acc-fg: #2b1a03; --dk-acc-sh: #8c5a12;   /* nút cam: cùng kiểu button.primary bản tối */
+}
+
+/* ===== Thẻ tiêu đề trang (Từ vựng/Ngữ pháp/Bài khóa, Video, Cửa hàng, Kho đồ) ===== */
+html[data-theme="dark"] .gphead,
+html[data-theme="dark"] .lghead,
+html[data-theme="dark"] .qmonth {
+  background: linear-gradient(120deg, var(--dk-warm1) 0%, var(--dk-warm2) 60%, var(--dk-warm3) 100%);
+  box-shadow: 0 8px 0 rgba(0, 0, 0, .28), 0 12px 28px rgba(0, 0, 0, .25); color: var(--fg);
+}
+html[data-theme="dark"] .gphead::after { background: rgba(255, 255, 255, .04); }
+html[data-theme="dark"] .gpsub, html[data-theme="dark"] .qmonth small { color: #f1d3a8; }
+html[data-theme="dark"] .gpico, html[data-theme="dark"] .gpico:has(.pic) { background: rgba(255, 255, 255, .1); }
+html[data-theme="dark"] .gpico.vico { background: #e0ad3a; color: #2b1a03; }
+html[data-theme="dark"] .gpchip { background: rgba(255, 255, 255, .1); color: var(--fg); }
+html[data-theme="dark"] .gpback, html[data-theme="dark"] .gpghost { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .16); color: var(--fg); }
+html[data-theme="dark"] .gpnext, html[data-theme="dark"] .shopfront .invbtn { background: color-mix(in srgb, #e8962e 20%, var(--card)); border-color: #e8962e; color: var(--dk-gold-fg); box-shadow: 0 3px 0 #9a5f16; }
+html[data-theme="dark"] .gpgo { background: var(--dk-acc); border-color: var(--dk-acc); color: var(--dk-acc-fg); box-shadow: 0 3px 0 var(--dk-acc-sh); }
+html[data-theme="dark"] .lgtime { background: rgba(255, 255, 255, .1); }
+
+/* ===== Thẻ bậc học (Làm quen / Đã nắm / Thuần thục) và các thẻ Học, Ôn tập ===== */
+html[data-theme="dark"] .gpcard { box-shadow: 0 7px 0 rgba(0, 0, 0, .25), 0 10px 24px rgba(0, 0, 0, .18); }
+html[data-theme="dark"] .gptop small,
+html[data-theme="dark"] .gprk small,
+html[data-theme="dark"] .gpguide small, html[data-theme="dark"] .gprev small, html[data-theme="dark"] .gphd small,
+html[data-theme="dark"] .gpnextbar small, html[data-theme="dark"] .stsm { color: var(--muted); }
+html[data-theme="dark"] .gprk { background: var(--dk-raise); border-color: var(--dk-edge); }
+html[data-theme="dark"] .gprk.ok { background: color-mix(in srgb, #3dbb7e 12%, var(--card)); border-color: color-mix(in srgb, #3dbb7e 40%, transparent); }
+html[data-theme="dark"] .gpck, html[data-theme="dark"] .gpok { background: var(--dk-chip); color: var(--fg); }
+html[data-theme="dark"] .gprk.ok .gpck { background: #e8962e; color: #fff; }
+html[data-theme="dark"] .gpok.on { background: #3dbb7e; color: #fff; }
+html[data-theme="dark"] .gpstamp { color: #6fd6a0; border-color: #6fd6a0; }
+html[data-theme="dark"] .gpnote { background: var(--dk-raise); color: var(--muted); }
+html[data-theme="dark"] .gphd .gpico, html[data-theme="dark"] .gprev .gpico { background: var(--dk-chip); }
+html[data-theme="dark"] .gpnextbar { background: color-mix(in srgb, #e8962e 12%, var(--card)); }
+
+/* ===== Trang chủ ===== */
+html[data-theme="dark"] .dtop2 .dcal { background: var(--dk-chip); border-color: var(--dk-edge); }
+html[data-theme="dark"] .dtop2 .dcal small { background: #b5524a; color: #fff; }
+html[data-theme="dark"] .opt-card.hasop > .opic { background: rgba(255, 255, 255, .12); }
+
+/* ===== Nhiệm vụ ===== */
+html[data-theme="dark"] .qrow { background: var(--dk-raise); border-color: var(--dk-edge); }
+html[data-theme="dark"] .qmonth .qbar { background: rgba(255, 255, 255, .14); }
+html[data-theme="dark"] .qch { color: var(--dk-gold); }
+
+/* ===== Xếp hạng ===== */
+html[data-theme="dark"] .lgt.cur { background: #4a3a22; }
+html[data-theme="dark"] .rank-list .lrow { border-color: var(--dk-edge); box-shadow: 0 4px 0 rgba(0, 0, 0, .2); }
+html[data-theme="dark"] .rank-list .lrow.top { background: #3d3826; border-color: #7a6526; }
+html[data-theme="dark"] .rank-list .lrow.dn { background: #43303a; }
+html[data-theme="dark"] .rank-list .lrow.me, html[data-theme="dark"] .lrow.me { background: #22423a; border-color: #3dbb7e; }
+html[data-theme="dark"] .rpos { background: var(--dk-chip); }
+html[data-theme="dark"] .rxp { background: rgba(255, 255, 255, .08); }
+html[data-theme="dark"] .tabs button.on, html[data-theme="dark"] .tabs button.active,
+html[data-theme="dark"] .tabs > button.on, html[data-theme="dark"] .tabs > button.active { background: var(--dk-acc); color: var(--dk-acc-fg); box-shadow: 0 3px 0 var(--dk-acc-sh); }
+html[data-theme="dark"] .zone.up { color: #6fd6a0; } html[data-theme="dark"] .zone.down { color: #ff9a8f; }
+
+/* ===== Màn chúc mừng sau bài ===== */
+html[data-theme="dark"] .cel { background: radial-gradient(circle at 50% 20%, #3a3326 0%, var(--bg) 62%); }
+html[data-theme="dark"] .cel-in { box-shadow: 0 9px 0 rgba(0, 0, 0, .3), 0 22px 44px -22px rgba(0, 0, 0, .6); }
+
+/* ===== Cửa hàng, Kho đồ ===== */
+html[data-theme="dark"] .shbal { background: rgba(255, 255, 255, .1); box-shadow: 0 3px 0 rgba(0, 0, 0, .25); }
+html[data-theme="dark"] .shbal b { color: var(--dk-gold); } html[data-theme="dark"] .shbal em { color: #f1d3a8; }
+html[data-theme="dark"] .shbal .ch-ic { color: #2b1a03; }
+html[data-theme="dark"] .shopcard .sart { background-image: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, .08), transparent 55%); }
+html[data-theme="dark"] .rsl button { color: var(--muted); } html[data-theme="dark"] .rsl button.on { color: var(--dk-gold); }
+html[data-theme="dark"] .rar-thuong { background: #3d4452; color: #d6dde6; border-color: #5a6272; }
+html[data-theme="dark"] .rar-itgap { background: #22442f; color: #a6e6bb; border-color: #3d7a52; }
+html[data-theme="dark"] .invact { background: #3d3826; border-color: #7a6526; }
+html[data-theme="dark"] .invact.pass { background: var(--card); border-color: var(--dk-edge); }
+html[data-theme="dark"] .invact .ia { color: #2b1a03; } html[data-theme="dark"] .invact.pass .ia { background: #28505a; color: #a8e2ee; }
+html[data-theme="dark"] .invact em { color: var(--dk-gold); }
+
+/* ===== Phòng chơi ===== */
+html[data-theme="dark"] .rmx-act.a1 { background: linear-gradient(135deg, #6a5020, #7a4c1e); }
+html[data-theme="dark"] .rmx-act .rmx-ai, html[data-theme="dark"] .rmx-g .rmx-gi { background: rgba(255, 255, 255, .1); }
+
+/* ===== Chữ màu đậm trên nền tối: đổi sang bản sáng cùng sắc ===== */
+html[data-theme="dark"] .rd-lvc.on { color: #8fe0a8; border-color: #5fbf7f; }
+html[data-theme="dark"] .rd-lvc .ic, html[data-theme="dark"] .rd-lvc svg { color: #7fd19a; }
+html[data-theme="dark"] .otsort.on { color: #c9b8ff; }
+html[data-theme="dark"] .otstat .ok small { color: #c9b8ff; }
+html[data-theme="dark"] .pr-t.lv1 .pr-top small { color: #8fe0a8; } html[data-theme="dark"] .pr-t.lv2 .pr-top small { color: #f3cf6a; } html[data-theme="dark"] .pr-t.lv3 .pr-top small { color: #ff9a8f; }
+html[data-theme="dark"] .dict mark, html[data-theme="dark"] .dw-pron .dw-p { color: #ff9a8f; }
+html[data-theme="dark"] .skhero .skn { color: #ffa04a; }
+
+/* Thẻ món hàng: nền theo độ hiếm, bản tối */
+html[data-theme="dark"] .shopcard { --tone: #3a3d52; --sh: rgba(0, 0, 0, .3); }
+html[data-theme="dark"] .shopcard[data-rar="itgap"] { --tone: #284638; }
+html[data-theme="dark"] .shopcard[data-rar="hiem"] { --tone: #2b3f62; }
+html[data-theme="dark"] .shopcard[data-rar="cuchiem"] { --tone: #43365f; }
+html[data-theme="dark"] .shopcard[data-rar="huyenthoai"] { --tone: #5a4622; }
+html[data-theme="dark"] .shopcard .sart { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .08); }
+html[data-theme="dark"] .shopcard.eq .sart { box-shadow: inset 0 0 0 2px #3dbb7e; }
+html[data-theme="dark"] .shopcard .sart.ic { color: var(--dk-gold-fg); }
+
+/* Menu linh vật (Báo lỗi, Tin nhắn, Từ điển nhanh, Nhiệm vụ) */
+html[data-theme="dark"] #tl .tl-mi { background: color-mix(in srgb, #f3b04c 10%, var(--card)); border-color: rgba(255, 255, 255, .12); color: var(--fg); box-shadow: 0 10px 26px -12px rgba(0, 0, 0, .7); }
+html[data-theme="dark"] #tl .tl-mi:hover, html[data-theme="dark"] #tl .tl-mi:focus-visible { border-color: #f3b04c; }
+html[data-theme="dark"] #tl .tl-cnt { color: var(--dk-gold-fg); }
+
+/* Trò chơi Đua mây: làn đua */
+html[data-theme="dark"] .lane { background: rgba(255, 255, 255, .12); }
+
+/* Màu "vàng chanh" bản tối hơi xám ô liu, lệch tông với thẻ nâu ấm: đổi sang hổ phách tối */
+html[data-theme="dark"] { --t-lemon: #4a4230; }
+html[data-skin="tay-du"][data-theme="dark"] { --lemon: #48402f; }
+
+/* Lộ trình: nút chuyển Hành trình / Kiến thức (bản tối đang là ô trắng chói) */
+html[data-theme="dark"] .rd-seg button.on { background: var(--dk-acc); color: var(--dk-acc-fg); }
+/* Nhiệm vụ: chấm tròn đầu dòng */
+html[data-theme="dark"] .qrow::before { background: var(--dk-chip); color: var(--fg); }
+/* Cửa hàng: nhãn độ hiếm dưới thẻ (chữ nâu đậm trên nền tối) */
+html[data-theme="dark"] .shopcard .rar, html[data-theme="dark"] .shopcard .rar[class*="rar-"] { color: #f1e7d2 !important; background: color-mix(in srgb, var(--tone) 70%, #fff 12%) !important; }

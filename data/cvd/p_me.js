@@ -1,0 +1,1 @@
+window.CVD=window.CVD||{c:{},p:{}};CVD.p["me"]=[["嚜","","me","(trợ từ ngữ khí)",""],["庅","","me","biến thể của 麼|么[me5]",""],["么","麼","me","hậu tố, dùng để tạo câu hỏi 什麼|什么[shen2 me5] là gì?, không xác định 這麼|这么[zhe4 me5] như vậy, v.v.",""],["么么","麼麼","meme","âm thanh hôn (tiếng lóng tượng thanh)",""],["么","麽","me","biến thể của 麼|么[me5]",""]];

@@ -1,0 +1,1 @@
+window.CVD=window.CVD||{c:{},p:{}};CVD.p["n"]=[["NG片段","","NGpiànduàn","(phim và truyền hình) lỗi diễn xuất","NG镜头~lỗi diễn xuất"],["NG镜头","NG鏡頭","NGjìngtóu","(phim và truyền hình) lỗi diễn xuất","NG片段~lỗi diễn xuất"],["N久","","Njiǔ","một thời gian rất lâu (nguyên do: trong toán học, n đại diện cho một số lượng lớn tùy ý)",""],["N挡","N擋","Ndǎng","số mo (hộp số)","空挡~số mo"]];

@@ -1,0 +1,1 @@
+window.CVD=window.CVD||{c:{},p:{}};CVD.p["kei"]=[["剋","","kēi","mắng/đánh đập","呲~mắng|噘~mắng|擂~mắng|熊~mắng|詈~mắng|说~mắng|骂~mắng|拷~đánh đập"],["剋架","","kēijià","ẩu đả/lao vào đánh nhau","互殴~ẩu đả|厮打~ẩu đả|厮搏~ẩu đả|开打~ẩu đả|打架~ẩu đả|扭打~ẩu đả|斗殴~ẩu đả|殴打~ẩu đả"]];

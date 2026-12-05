@@ -1,0 +1,48 @@
+YiQiXue · bản rút gọn: Luyện từ vựng (Flashcard) + Luyện nghe
+================================================================
+
+Thư mục này là một web tĩnh, tách từ yiqixue.pages.dev. Code giao diện và
+code xử lý giữ nguyên bản gốc. Phần thay đổi:
+
+  - Thanh trái chỉ còn 2 mục: "Luyện từ vựng" và "Luyện nghe".
+    "Luyện nghe" mở thẳng phần Gõ câu, chế độ Luyện nghe đã được chọn sẵn
+    (nghe câu, không hiện nghĩa, gõ lại).
+  - Bỏ các mục khác: Trang chủ, Lộ trình, Ngữ pháp, Đọc & dịch, Phát âm,
+    Video, Cửa hàng, Blog, Phòng chơi, Nhật ký, trợ lý linh vật, minigame.
+    Những nút còn lại có dẫn sang minigame sẽ báo "chưa có trò chơi phù hợp".
+  - Nút tài khoản ở góc dưới thanh trái mở một bảng gọn (tên, email, đăng xuất)
+    thay cho trang Cá nhân.
+  - Màn đăng nhập chỉ giới thiệu 2 tính năng này.
+
+Tài khoản và tiến độ
+--------------------
+Bản này dùng cùng Supabase với web chính (js/config.js), nên người dùng đăng
+nhập bằng chính tài khoản YiQiXue và tiến độ được đồng bộ hai chiều với web chính.
+Muốn dùng không cần đăng nhập (tiến độ chỉ lưu trên máy): để trống url và
+anonKey trong js/config.js.
+
+Đưa lên mạng (Cloudflare Pages, miễn phí)
+-----------------------------------------
+Cách 1, kéo thả: dash.cloudflare.com > Workers & Pages > Create > Pages >
+  Upload assets > kéo cả thư mục "yiqixue-tuvung-nghe" vào.
+Cách 2, dòng lệnh:  npx wrangler pages deploy yiqixue-tuvung-nghe
+
+Nên làm thêm sau khi deploy (âm thanh)
+--------------------------------------
+Âm thanh lấy từ kho R2 của web chính. Kho này hiện chỉ cho tên miền
+yiqixue.pages.dev tải "gói âm thanh gộp" (CORS). Ở tên miền mới, web sẽ tự
+chuyển sang tải từng file mp3 riêng: vẫn nghe được, chỉ chậm hơn một chút lúc
+bắt đầu. Muốn nhanh như bản gốc, vào R2 > bucket âm thanh > Settings >
+CORS policy, thêm địa chỉ web mới vào AllowedOrigins.
+
+Chạy thử trên máy
+-----------------
+  cd yiqixue-tuvung-nghe
+  python3 -m http.server 8000
+rồi mở http://localhost:8000 (mở trực tiếp file index.html sẽ không chạy).
+
+Ghi chú
+-------
+data/cvd/ (khoảng 40 MB) là từ điển mở rộng của nút "Tra từ nhanh" (hình quyển
+sách ở thanh trên khi đang học). Nó chỉ tải phần cần khi tra, không làm web
+chậm. Nếu không cần nút đó, có thể xóa thư mục này để gói nhẹ hơn.

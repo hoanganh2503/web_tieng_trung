@@ -1,0 +1,1 @@
+window.CVD=window.CVD||{c:{},p:{}};CVD.p["fiao"]=[["覅","","fiào","viết tắt của 勿要/không được/xin đừng","甭~xin đừng|甮~xin đừng|嫑~không được|不可~không được|不容~không được|不得~không được|不成~không được|不能~không được"]];

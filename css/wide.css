@@ -1,0 +1,23 @@
+/* Toàn màn hình trên máy tính (bật mặc định, tắt được ở tab Cá nhân). Màn chơi và làm bài vẫn giữ khổ vừa đọc. */
+@media (min-width: 900px) {
+  html[data-wide="1"] #app { max-width: min(1320px, 100%); padding-left: clamp(16px, 3vw, 48px); padding-right: clamp(16px, 3vw, 48px); }
+  html[data-wide="1"] #app:has(> .gamebar) { max-width: 860px; }
+  html[data-wide="1"] .unit-list, html[data-wide="1"] .shoplist { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
+  html[data-wide="1"] .opt-cards:not(.three) { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  html[data-wide="1"] .melist { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+  html[data-wide="1"] .lv-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+  html[data-wide="1"] .h3scene { height: auto; aspect-ratio: 4 / 1; min-height: 190px; max-height: 360px; }
+  html[data-wide="1"] .hero3 .h3btns > button { flex: 0 1 320px; }
+}
+/* Toàn màn hình mà vẫn thấy cảnh động của giao diện: thẻ trong suốt nhẹ + làm mờ nền phía sau */
+@media (min-width: 900px) {
+  html[data-wide="1"]:not([data-glass]) :is(.panel, .card, .rcard, .wcard, .hero3, .pfme, .shopcard, .pot-card, .gram, .qbox) {
+    background-color: color-mix(in srgb, var(--card) 70%, transparent);
+    -webkit-backdrop-filter: blur(6px) saturate(1.1); backdrop-filter: blur(6px) saturate(1.1);
+  }
+  html[data-wide="1"] .streak { background: color-mix(in srgb, var(--lemon) 72%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  html[data-wide="1"] .streak.risk { background: color-mix(in srgb, var(--peach) 72%, transparent); }
+  html[data-wide="1"] :is(.hcard.c1, .hcard.c2, .hcard.c3, .hcard.c4) { opacity: .94; }
+}
+
+@media (min-width: 900px) { html[data-wide="1"]:not([data-glass]) :is(.pft, .igroup, .itile) { background-color: color-mix(in srgb, var(--card) 72%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); } }

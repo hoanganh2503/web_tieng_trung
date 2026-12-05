@@ -1,0 +1,28 @@
+// Hoạt cảnh giữ lửa học: ngọn lửa là chuỗi ngày, "bùa giữ lửa" là vật bảo vệ. Mỗi cảnh là SVG + CSS tự chuyển động.
+const Scenes = (() => {
+  const OUT = "M100 38C118 62 134 78 134 102C134 126 119 140 100 140C81 140 66 126 66 102C66 86 77 76 86 62C88 73 94 78 99 76C94 62 96 50 100 38Z";
+  const INN = "M100 82C110 95 117 103 117 115C117 127 110 133 100 133C90 133 83 127 83 115C83 104 91 99 100 82Z";
+  const flame = (cls = "", c1 = "#ff7a1a", c2 = "#ffd23f") => `<g class="sc-fl ${cls}"><path d="${OUT}" fill="${c1}" stroke="#7a2a08" stroke-width="2.5" stroke-linejoin="round"/><path d="${INN}" fill="${c2}"/><ellipse cx="90" cy="108" rx="3.5" ry="7" fill="#fff" opacity=".45"/></g>`;
+  const ash = '<ellipse cx="100" cy="146" rx="38" ry="7" fill="#3a2412" opacity=".35"/><path d="M72 142c8-5 48-5 56 0l-4 8H76z" fill="#6b4423" stroke="#3a2412" stroke-width="2" stroke-linejoin="round"/>';
+  const charm = (x, y, cls = "", s = 1) => `<g class="sc-ch ${cls}" transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-24" width="28" height="48" rx="3" fill="#f6d34a" stroke="#7a2a08" stroke-width="2.2"/><path d="M-9-19h18M-9 19h18" stroke="#c0392b" stroke-width="2" stroke-linecap="round"/><text x="0" y="7" text-anchor="middle" font-size="19" font-weight="700" fill="#c0392b" font-family="serif">符</text><circle cx="0" cy="-13" r="1.6" fill="#c0392b"/></g>`;
+  const spark = (n, x0 = 70, w = 60) => Array.from({ length: n }, (_, i) => `<circle class="sc-sp" cx="${x0 + ((i * 37) % w)}" cy="110" r="${1.6 + (i % 3) * .7}" fill="#ffd23f" style="animation-delay:${(i * .37).toFixed(2)}s"/>`).join("");
+  const wind = (on) => `<g class="sc-wind" stroke="#9fb4c8" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="${on ? 1 : 0}"><path d="M10 80q22-8 44 0" style="animation-delay:0s"/><path d="M4 100q28-8 52 0" style="animation-delay:.3s"/><path d="M14 120q20-8 40 0" style="animation-delay:.6s"/></g>`;
+  const burst = (x, y, c, d) => `<g transform="translate(${x} ${y})"><g class="sc-bu" style="animation-delay:${d}s" stroke="${c}" stroke-width="3" stroke-linecap="round">${Array.from({ length: 8 }, (_, i) => `<path d="M0-6V-16" transform="rotate(${i * 45})"/>`).join("")}</g></g>`;
+  const rays = '<g class="sc-rays" opacity=".5">' + Array.from({ length: 10 }, (_, i) => `<path d="M100 90L94 6H106Z" fill="#ffd23f" transform="rotate(${i * 36} 100 90)"/>`).join("") + "</g>";
+  const KINDS = {
+    first: () => `${ash}<g class="sc-seed"><circle cx="86" cy="96" r="5" fill="#ffd23f" class="sc-hit a"/><circle cx="114" cy="96" r="5" fill="#ffd23f" class="sc-hit b"/></g>${flame("sc-ignite")}${spark(5)}`,
+    up: () => `${rays}${ash}${flame("sc-grow")}${spark(7)}`,
+    calm: () => `<path d="M150 22a16 16 0 1 0 12 26a14 14 0 0 1-12-26z" fill="#f6e7a6" stroke="#7a5a1a" stroke-width="2"/>${ash}${flame("sc-calm", "#ff8a3a", "#ffd88a")}<g font-family="serif" font-weight="700" fill="#7a8aa8"><text class="sc-z" x="132" y="70" font-size="16">z</text><text class="sc-z" x="144" y="54" font-size="20" style="animation-delay:.8s">Z</text></g>`,
+    risk: () => `${wind(1)}${ash}${flame("sc-lean")}<g class="sc-bang"><circle cx="158" cy="48" r="14" fill="#e8365d" stroke="#7a1030" stroke-width="2"/><rect x="156" y="39" width="4" height="12" rx="2" fill="#fff"/><circle cx="158" cy="56" r="2.4" fill="#fff"/></g>`,
+    guard: () => `${wind(1)}${ash}${flame("sc-steady")}<circle class="sc-ring" cx="100" cy="100" r="52" fill="none" stroke="#f6d34a" stroke-width="3.5" stroke-dasharray="9 7" stroke-linecap="round"/><circle class="sc-shield" cx="100" cy="100" r="52" fill="#ffd23f" opacity=".14"/>${charm(100, 34, "sc-drop")}`,
+    earn: () => `${rays}<g class="sc-cloud" fill="#fff" stroke="#9fb4c8" stroke-width="2"><path d="M44 36a14 14 0 0 1 4-27 20 20 0 0 1 38-2 16 16 0 0 1 4 29z" transform="translate(32 8)"/></g>${charm(100, 92, "sc-fall", 1.3)}${spark(6, 60, 80)}`,
+    milestone: () => `${rays}${burst(46, 40, "#ff7a1a", 0)}${burst(156, 34, "#e8365d", .5)}${burst(150, 98, "#3b82d6", 1)}${burst(52, 100, "#2bb56a", 1.5)}${ash}${flame("sc-grow big")}${spark(9)}`,
+    broken: () => `${ash}<g class="sc-out">${flame("", "#8c8c98", "#b9b9c4")}</g><g class="sc-smoke" fill="none" stroke="#9a9aa8" stroke-width="3" stroke-linecap="round"><path d="M96 60q-8-10 0-20t0-20" style="animation-delay:0s"/><path d="M108 64q8-10 0-20t0-20" style="animation-delay:.8s"/></g>`,
+    restore: () => `${rays}${ash}<g class="sc-relit">${flame("", "#ff7a1a", "#ffd23f")}</g>${charm(100, 40, "sc-burn")}<circle class="sc-ring" cx="100" cy="100" r="54" fill="none" stroke="#ffd23f" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/>${spark(8)}`,
+    full: () => `${ash}${flame("sc-steady")}<g class="sc-orbit">${charm(100, 40, "", .8)}${charm(100, 160, "", .8)}</g><path class="sc-tick" d="M150 40l8 8 16-18" fill="none" stroke="#2bb56a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
+  };
+  const svg = (kind, cls = "") => `<svg class="scn ${cls}" viewBox="0 0 200 160" role="img" aria-hidden="true">${(KINDS[kind] || KINDS.up)()}</svg>`;
+  const stage = (kind, n, cls = "") => `<div class="scn-stage ${cls}">${svg(kind)}${n !== undefined && n !== null ? `<b class="scn-n">${n}</b>` : ""}</div>`;
+  const charmIcon = '<symbol id="i-charm" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="1.5"/><path d="M9 6h6M9 18h6M12 8.5v7M9.5 11.5h5"/></symbol>';
+  return { svg, stage, charmIcon, KINDS: Object.keys(KINDS) };
+})();

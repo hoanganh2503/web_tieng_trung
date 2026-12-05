@@ -1,0 +1,1 @@
+window.CVD=window.CVD||{c:{},p:{}};CVD.p["lia"]=[["俩","倆","liǎ","hai (cách nói thông tục của 兩個|两个)/cả hai/một vài","两~hai|双~hai|二~hai|贰~hai|俱~cả hai|都~cả hai|二者~cả hai|几~một vài"],["俩钱","倆錢","liǎqián","một ít tiền/một khoản tiền nhỏ",""],["俩钱儿","倆錢兒","liǎqiánr","biến thể er hoá của 倆錢|俩钱[lia3 qian2]",""]];

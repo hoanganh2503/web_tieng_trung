@@ -1,0 +1,1 @@
+window.CVD=window.CVD||{c:{},p:{}};CVD.p["q"]=[["QR扣","","QRkòu","(Đài Loan) (từ mượn) mã QR","二维码~mã qr"],["Q劲","Q勁","Qjìn","cảm giác dai giòn",""],["Q弹","Q彈","Qtán","(về cảm giác món ăn) dai giòn/chắc","把握~chắc|紧实~chắc|固~chắc"]];

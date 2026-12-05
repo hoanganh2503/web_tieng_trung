@@ -1,0 +1,1 @@
+window.CVD=window.CVD||{c:{},p:{}};CVD.p["zhei"]=[["这嘎达","這嘎达","zhèigāda","(tiếng Đông Bắc) ở đây; chỗ này","在此~ở đây|本处~ở đây|此地~ở đây|此处~ở đây|此间~ở đây|这儿~ở đây|这边~ở đây|这里~ở đây"],["这疙瘩","這疙瘩","zhèigāda","xem 這嘎达|这嘎达[zhei4 ga1 da5]",""]];

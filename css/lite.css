@@ -1,0 +1,10 @@
+/* Bản rút gọn: chỉ Luyện từ vựng (Flashcard) và Luyện nghe. */
+/* Điện thoại: chỉ còn 2 mục nên không cần nút Menu (bảng các mục khác) */
+.tabbar [data-act="full-menu"], .tabbar .sb-sep { display: none !important; }
+/* Bảng tài khoản gọn */
+.lite-acct { max-width: 380px; }
+.lite-acct-b { padding: 4px 18px 18px; display: grid; gap: 10px; }
+.lite-acct-b .lite-nick { font-weight: 800; font-size: 1.15rem; margin: 0; }
+.lite-acct-b .note { margin: 0; }
+/* "Ôn tập cả Unit" mở danh sách minigame, bản rút gọn không có minigame nên ẩn */
+.lan-review[data-act="review-unit"] { display: none !important; }

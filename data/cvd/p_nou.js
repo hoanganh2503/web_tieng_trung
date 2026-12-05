@@ -1,0 +1,1 @@
+window.CVD=window.CVD||{c:{},p:{}};CVD.p["nou"]=[["獳","","nòu","chó dữ","犺~chó dữ|狦~chó dữ"],["耨","","nòu","cái cuốc/cuốc/làm cỏ","铲蹚~cuốc|劐~cuốc|耠~cuốc|锄~cái cuốc|剃~làm cỏ|穮~làm cỏ|耘~làm cỏ|菑~làm cỏ"],["鎒","","nòu","biến thể của 耨[nou4]",""]];

@@ -1,0 +1,1 @@
+window.CVD=window.CVD||{c:{},p:{}};CVD.p["yo"]=[["唷","","yō","(thán từ biểu thị sự ngạc nhiên) Ôi!/Chà!","唵~ôi!"],["唷","","yo","trợ từ ngữ khí biểu thị sự khuyến khích, thán phục, v.v.","唵~ôi!"],["哟","喲","yō","Ồ! (thán từ chỉ sự ngạc nhiên nhẹ)/cũng đọc là [yao1]","啊~ồ!|嗬~ồ!|於~ồ!"],["哟","喲","yo","(trợ từ cuối câu biểu thị sự khích lệ)/(âm đệm trong bài hát)","啊~ồ!|嗬~ồ!|於~ồ!"]];

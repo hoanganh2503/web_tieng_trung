@@ -1,0 +1,1 @@
+window.CVD=window.CVD||{c:{},p:{}};CVD.p["x"]=[["XO酱","XO醬","X'Ojiàng","nước sốt XO, một loại sốt hải sản cay được tạo ra ở Hong Kong vào những năm 1980",""],["X光","","Xguāng","tia X","伦琴射线~tia x|爱克斯光~tia x"]];
