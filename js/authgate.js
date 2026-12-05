@@ -8,12 +8,12 @@ const AuthGate = (() => {
   const mascot = () => { try { const id = ((Core.S.ui.shop || {}).mascot) || "wukong"; return Fx.face(id); } catch (e) { return ""; } };
   const lock = (on) => document.documentElement.classList.toggle("auth-locked", on);
   // Phần giới thiệu bên trái màn đăng nhập (kiểu trang chào: tiêu đề lớn, câu mẫu, các thẻ tính năng dán băng keo)
-  const FEATS = [["词", "Từ vựng", "Thẻ ôn ngắt quãng, nhớ lâu hơn", "blue"], ["听", "Luyện nghe", "Nghe câu rồi gõ lại, sai đâu biết đó", "lemon"]];
+  const FEATS = [["打", "Gõ câu", "Gõ pinyin theo câu, sai đâu biết đó", "pink"], ["词", "Từ vựng", "Thẻ ôn ngắt quãng, nhớ lâu hơn", "blue"], ["语", "Ngữ pháp", "Lộ trình từng điểm, có ví dụ", "lemon"], ["考", "Đề thi HSK", "Làm đề thật, chấm điểm ngay", "green"], ["看", "Video", "Học qua video, nghe và nhại theo", "lav"], ["玩", "Phòng chơi", "Chơi cùng bạn bè, đua bảng xếp hạng", "peach"]];
   const DEMO = [["wǒ", "我", "Đại từ"], ["xǐhuan", "喜欢", "Động từ"], ["xué", "学", "Động từ"], ["Zhōngwén", "中文", "Danh từ"]];
   const hero = () => `<section class="ag-hero" aria-label="Giới thiệu">
       <span class="ag-pill">Học tiếng Trung · HSK 1 đến 6</span>
       <h2 class="ag-h">Học tiếng Trung <mark>mỗi ngày</mark>, <br>vui như chơi game</h2>
-      <p class="ag-sub">Ôn từ vựng bằng thẻ lật và luyện nghe bằng cách gõ lại câu vừa nghe. Dùng chung tài khoản và tiến độ với YiQiXue.</p>
+      <p class="ag-sub">Gõ câu, từ vựng, ngữ pháp, đề thi HSK và phòng chơi cùng bạn bè. Tất cả gói gọn trong một web.</p>
       <div class="ag-demo"><div class="ag-dw">${DEMO.map(([py, hz, wc]) => `<span><small>${wc}</small><i>${py}</i><b>${hz}</b></span>`).join("")}<span class="ag-dp"><b>。</b></span></div><p>Tôi thích học tiếng Trung.</p></div>
       <div class="ag-feats">${FEATS.map(([hz, t, d, c], i) => `<div class="ag-ft" style="--c:var(--t-${c});--r:${[-2, 1.5, -1, 2, -1.5, 1][i]}deg"><b>${hz}</b><div><strong>${t}</strong><small>${d}</small></div></div>`).join("")}</div>
     </section>`;

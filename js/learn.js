@@ -512,7 +512,7 @@ const Study = (() => {
       const n = lessonSteps(L).length, p = progOf("ts:" + lv + ":" + k), ok = p && p.n === n, done = ok ? [...p.d].filter((c) => c !== "0").length : 0, fin = ok && p.i >= n, pct = n ? Math.round((done / n) * 100) : 0;
       return `<button type="button" class="tslesson ${fin ? "fin" : done ? "go" : ""}" data-act="st-ts-l" data-v="${k}"><b>Bài ${k + 1}</b><small>${n} bước · ${L.sents.length} câu</small><span class="stbar"><i style="width:${pct}%"></i></span><em>${fin ? "Đã xong" : done ? done + "/" + n : "Chưa học"}</em></button>`;
     }).join("");
-    AppKit.show(AppKit.tab === "listen" ? [] : window.TopicLab ? [["Học qua gõ câu", "st-typesent"], ["HSK " + lv]] : crumbs("Gõ câu"), `<div class="dict"><section class="pcard tone-blue"><header class="pc-h"><span class="pc-i">${picOr("keyboard")}</span><h2>Gõ câu · HSK ${lv}</h2></header><p class="note">Mỗi bài đi từ từng từ, đến cụm, rồi cả câu. Gõ chữ Hán hoặc pinyin đều được. Chọn cấp, cách luyện và một bài.</p>${lvChips("st-lv-typesent")}
+    AppKit.show(window.TopicLab ? [["Học qua gõ câu", "st-typesent"], ["HSK " + lv]] : crumbs("Gõ câu"), `<div class="dict"><section class="pcard tone-blue"><header class="pc-h"><span class="pc-i">${picOr("keyboard")}</span><h2>Gõ câu · HSK ${lv}</h2></header><p class="note">Mỗi bài đi từ từng từ, đến cụm, rồi cả câu. Gõ chữ Hán hoặc pinyin đều được. Chọn cấp, cách luyện và một bài.</p>${lvChips("st-lv-typesent")}
       <div class="tsmodes">${MODES.map(([k, t, d, i]) => `<button type="button" class="tsmode ${tmode() === k ? "on" : ""}" data-act="st-ts-m" data-v="${k}"><span>${ic(i)}</span><b>${t}</b><small>${d}</small></button>`).join("")}</div>
       ${lessons.length ? `<div class="tslessons">${cards}</div>` : `<p class="note">Chưa có câu cho cấp này.</p>`}</section></div>`);
   }
@@ -536,7 +536,7 @@ const Study = (() => {
   const sentLv = (zh) => { buildMap(); return Core.segment(zh).filter(hanTok).reduce((m, t) => Math.max(m, lvMap.get(t) || Math.max(1, ...[...t].map((c) => lvMap.get(c) || 1))), 1); };
   // Màn một bước dùng chung cho Gõ câu và Học
   function stepView() {
-    const q = st.q, L = st.m === "learn", tone = L ? "tone-green" : "tone-blue", cr = L ? [["Từ vựng", "learn-back"], ["Học từ"]] : st.custom ? [[st.custom.back || "Ôn nhiều Unit", "tab-root"], [st.title || "Gõ câu"]] : st.topic ? [["Học qua gõ câu", "st-typesent"], [st.tname || "Chủ đề", "tp-open"], [st.title || "Bài"]] : [["Luyện nghe", "st-typesent"], [st.title || "Bài"]];
+    const q = st.q, L = st.m === "learn", tone = L ? "tone-green" : "tone-blue", cr = L ? [["Từ vựng", "learn-back"], ["Học từ"]] : st.custom ? [[st.custom.back || "Ôn nhiều Unit", "tab-root"], [st.title || "Gõ câu"]] : st.topic ? [["Học qua gõ câu", "st-typesent"], [st.tname || "Chủ đề", "tp-open"], [st.title || "Bài"]] : [["Học qua gõ câu", "st-typesent"], [st.title || "Bài"]];
     if (st.i >= q.length) {
       if (!st.pt) st.pt = Date.now();
       if (!st.fin) {
