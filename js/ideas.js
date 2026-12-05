@@ -108,7 +108,7 @@ const Ideas = (() => {
   function cmItem(c, kids) {
     const mine = c.user_id === (CL() && CL().uid), canDel = mine || isOwner();
     return `<div class="idcm ${c.team ? "team" : ""}" data-cm="${esc(c.id)}">
-      <div class="idcm-h">${c.team ? teamAv("sm") : av(c.user_id, c.nick, "sm")}<b>${c.team ? "YiQiXue" : who(c.user_id, c.nick)}</b>${c.team ? `<span class="idteam">Đội ngũ</span>` : ""}<small>· ${ago(c.created_at)}</small></div>
+      <div class="idcm-h">${c.team ? teamAv("sm") : av(c.user_id, c.nick, "sm")}<b>${c.team ? ((window.SITE || {}).name || "PandaGo") : who(c.user_id, c.nick)}</b>${c.team ? `<span class="idteam">Đội ngũ</span>` : ""}<small>· ${ago(c.created_at)}</small></div>
       <p>${esc(c.body)}</p>
       <div class="idcm-a"><button type="button" data-d="reply" data-v="${esc(c.parent_id || c.id)}" data-n="${esc(c.team ? "Đội ngũ" : c.nick || "")}">${ic("message-circle")} Trả lời</button>${canDel ? `<button type="button" class="del" data-d="del" data-v="${esc(c.id)}">${ic("trash-2")} Xoá</button>` : ""}</div>
       ${kids && kids.length ? `<div class="idcm-kids">${kids.map((k) => cmItem(k)).join("")}</div>` : ""}</div>`;

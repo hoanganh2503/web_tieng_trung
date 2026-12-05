@@ -1,12 +1,14 @@
-YiQiXue · bản đầy đủ, giao diện "Sticker"
-==========================================
+PandaGo 熊猫学 · bản đầy đủ, giao diện "Game phiêu lưu"
+=======================================================
 
 Thư mục này là một web tĩnh, sao từ yiqixue.pages.dev với ĐẦY ĐỦ chức năng
 (Trang chủ, Lộ trình, Từ vựng, Ngữ pháp, Đọc & dịch, Phát âm, Gõ câu/Luyện nghe,
 Từ điển, Video, Cửa hàng, Blog, Phòng chơi, Cá nhân, minigame, thi thử HSK).
-Khác web chính ở giao diện: theme "Sticker" (nền xanh chấm bi, thẻ viền đậm,
-nút kẹo) nằm trong css/theme.css. Muốn quay lại giao diện gốc: xoá dòng
-css/theme.css trong index.html.
+Khác web chính ở tên + logo (PandaGo, gấu trúc) và giao diện: menu ở sidebar
+trái (điện thoại: thanh dưới), thanh HUD (XP, chuỗi, vàng) ở đỉnh, trang chủ là
+bản đồ. Có 6 chủ đề đổi bằng nút 🎨 trên HUD: Phiêu lưu, Vũ trụ, Đại dương,
+Hoa anh đào, Esports, Sổ tay doodle. File: css/themes.css (màu từng chủ đề),
+css/game.css (khung chung), js/game.js. Đổi tên/logo: js/config.js.
 
 Tài khoản và tiến độ
 --------------------

@@ -1180,7 +1180,7 @@
     n.pop = true; n.seen = true; Core.save();
     const L = LEAGUES, up = n.to > n.from, dn = n.to < n.from, name = (i) => esc((L[i] || L[0])[0]);
     const em = (i, k) => (i < 0 || i >= L.length ? `<span class="wr-em ${k} none"></span>` : `<span class="wr-em ${k}">${Emblem.league(i, k === "lock" ? "#8a8a96" : L[i][1], k === "mid" ? "big" : "")}${k === "lock" ? ic("lock", "lk") : ""}</span>`);
-    const av = (r) => { try { return Avatar.html(r.me ? Avatar.mine() : (r.look && Avatar.unpack(r.look)) || { mascot: r.mascot || "wukong" }, r.nick, "lavi"); } catch (e) { return `<span class="lavi">${esc(String(r.nick || "?").charAt(0))}</span>`; } };
+    const av = (r) => { try { return Avatar.html(r.me ? Avatar.mine() : (r.look && Avatar.unpack(r.look)) || { mascot: r.mascot || "gautruc" }, r.nick, "lavi"); } catch (e) { return `<span class="lavi">${esc(String(r.nick || "?").charAt(0))}</span>`; } };
     const rows = n.top.map((r, i) => `${i === 5 ? `<div class="wr-gap">…</div>` : ""}<div class="wr-row ${r.me ? "me" : ""}"><b class="wr-n m${r.n <= 3 ? r.n : 0}">${r.n}</b><span class="wr-av">${av(r)}</span><span class="wr-nk">${esc(r.nick)}${r.me ? " (bạn)" : ""}</span><em>${r.xp} XP</em></div>${n.up && r.n === n.up && i < 5 ? `<div class="wr-zone">${ic("arrow-up")} Vùng thăng hạng ${ic("arrow-up")}</div>` : ""}`).join("");
     const el = document.createElement("div"); el.className = "sheet-bg wr-bg";
     el.innerHTML = `<div class="sheet wr ${up ? "up" : dn ? "down" : "keep"}" role="dialog" aria-modal="true" aria-label="Kết quả giải đấu tuần"><div class="wr-ems">${em(n.to - 1, "side")}${em(n.to, "mid")}${em(n.to + 1, "lock")}</div>
@@ -1601,7 +1601,7 @@
       window.scrollTo({ top: Math.max(0, y), behavior: "instant" });
     } else if (target && target.scrollIntoView) target.scrollIntoView({ block: "nearest", behavior: "instant" });
     const mood = s.mood === "cheer" ? "cheer" : "", big = !s.sel;
-    const face = (() => { try { return Fx.face(shopState().mascot || "wukong"); } catch (er) { return ""; } })();
+    const face = (() => { try { return Fx.face(shopState().mascot || "gautruc"); } catch (er) { return ""; } })();
     tour.el.innerHTML = `<div class="tspot"></div><div class="tcard ${big ? "tbig" : ""}" role="dialog" aria-label="Hướng dẫn sử dụng"><i class="tarr"></i>
       <div class="thead"><span class="tnum">${tour.i + 1}/${n}</span><span class="tdots">${tour.steps.map((_, i) => `<i class="${i === tour.i ? "on" : i < tour.i ? "done" : ""}"></i>`).join("")}</span></div>
       <div class="tbody"><div class="tmas mface ${mood} ${big ? "" : "sm"}">${face}</div><div class="tsay"><b>${esc(s.t)}</b><p>${esc(s.d)}</p></div></div>
@@ -1751,7 +1751,7 @@
   const soCur = () => so.tab === "feed" ? "feed" : so.tab === "rm" ? "room" : "social";
   function socialHead(tab) {
     if (tab) so.tab = tab; curTab = soCur(); nav.track = "";
-    if (so.tab === "feed") return `<h2 class="h2">Blog</h2><p class="note">Bài đăng của mọi người đang học trên YiQiXue.</p>`;
+    if (so.tab === "feed") return `<h2 class="h2">Blog</h2><p class="note">Bài đăng của mọi người đang học trên PandaGo.</p>`;
     if (so.tab === "rm") return "";   // trang Phòng chơi đã có tiêu đề lớn riêng
     return `<h2 class="h2">${so.tab === "msg" ? "Tin nhắn" : "Bạn bè"}</h2>${soTabs()}`;
   }
@@ -1837,7 +1837,7 @@
   // ---------- Cửa hàng vàng ----------
   // Vàng kiếm khi học xong bài (4 đến 12), điểm danh ngày mới (+5), rương nhiệm vụ ngày (12, 18, 30), nhiệm vụ tuần (60, 80),
   // nhiệm vụ tháng (+100) và thành tựu. Giá: vật phẩm 50 đến 150, quả 90 đến 150, khung cảnh 150 đến 250, giao diện 350 đến 400, đồ hiếm đến 500.
-  const shopState = () => (S.ui.shop = Object.assign({ own: {}, blade: "thep", btn: "mac-dinh", card: "mac-dinh", gbg: "khong", monsters: "tay", hammer: "wood", mascot: "wukong", fruit: "mix", scene: "may", hscene: "auto", unit: "den", rate: "may", back: "mac-dinh", rain: "mac-dinh", seal: "mac-dinh", pcover: "auto", sound: "classic", fx: "spark", ...Avatar.DEF, emoWin: "cheer", emoLose: "bad", actWin: "chao", actLose: "cui" }, S.ui.shop || {}));
+  const shopState = () => (S.ui.shop = Object.assign({ own: {}, blade: "thep", btn: "mac-dinh", card: "mac-dinh", gbg: "khong", monsters: "tay", hammer: "wood", mascot: "gautruc", fruit: "mix", scene: "may", hscene: "auto", unit: "den", rate: "may", back: "mac-dinh", rain: "mac-dinh", seal: "mac-dinh", pcover: "auto", sound: "classic", fx: "spark", ...Avatar.DEF, emoWin: "cheer", emoLose: "bad", actWin: "chao", actLose: "cui" }, S.ui.shop || {}));
   const SHOP_TABS = [["item", "Vật phẩm"], ["game", "Trò chơi"], ["look", "Giao diện"], ["char", "Linh vật"], ["fash", "Thời trang"], ["ach", "Thành tựu"]];
   const shopUi = { tab: "item", sec: {} };
   const SCENE_BG = { may: "linear-gradient(#bcd9f2, #f4f9ff)", dao: "linear-gradient(#ffc0d4, #fff0f5)", truc: "linear-gradient(#a8d8a8, #f0fff0)", thuy: "linear-gradient(#78b8e8, #d8f0fc)", dem: "linear-gradient(#1c2352, #5560a8)", thien: "linear-gradient(#ffe8a0, #fffdf0)", bien: "linear-gradient(#4aaad8, #d4eefa)", tuyet: "linear-gradient(#bcd4ec, #fafdff)", lua: "linear-gradient(#3a1410, #ff8a3c)", samac: "linear-gradient(#f5be64, #fff0c8)", thu: "linear-gradient(#f0aa5a, #fff0d2)", cuc: "linear-gradient(#05141e, #2a9a8a)", sao: "linear-gradient(#0a0e28, #3a4f9a)", hoi: "linear-gradient(#28083c, #c0304a)" };
@@ -2143,7 +2143,7 @@
   const MULTI = { emote: [["emo", "Bình thường"], ["emoWin", "Khi thắng"], ["emoLose", "Khi thua"]], act: [["act", "Khi chờ"], ["actWin", "Khi thắng"], ["actLose", "Khi thua"]] };
   const INV_TABS = [["item", "Vật phẩm", "gift"], ["look", "Giao diện", "castle"], ["game", "Trò chơi", "gamepad-2"], ["char", "Nhân vật", "user-round"], ["fash", "Thời trang", "shirt"]];
   const SUB_NAMES = { skin: "Màu giao diện", art: "Hình nền", hs: "Cảnh trang đầu", rate: "Ký hiệu đánh giá", unit: "Trang Unit", fruit: "Quả", blade: "Vết chém", scene: "Cảnh sau game", back: "Mặt lưng bài", rain: "Kiểu mưa", pcover: "Nền trang cá nhân", seal: "Tốc Ấn", btn: "Nút bấm", card: "Khung câu hỏi", gbg: "Nền trò chơi", monsters: "Yêu quái", hammer: "Búa", mascot: "Linh vật", emote: "Biểu cảm", act: "Động tác", sound: "Âm thanh", fx: "Hiệu ứng đúng", hat: "Mũ", glass: "Kính", robe: "Trang phục", wing: "Cánh", pet: "Thú cưng", hand: "Cầm tay", balloon: "Bóng bay", aura: "Hào quang", pbg: "Nền ảnh", plate: "Bảng tên", badge: "Huy hiệu", intro: "Lời chào", prop: "Đạo cụ", flag: "Cờ", frame: "Khung ảnh" };
-  const SHOP_DEF = () => ({ blade: "thep", btn: "mac-dinh", card: "mac-dinh", gbg: "khong", monsters: "tay", hammer: "wood", mascot: "wukong", fruit: "mix", scene: "may", hscene: "auto", unit: "den", rate: "may", back: "mac-dinh", rain: "mac-dinh", seal: "mac-dinh", pcover: "auto", sound: "classic", fx: "spark", ...Avatar.DEF, emo: Avatar.DEF.emo || "ok", emoWin: "cheer", emoLose: "bad", act: Avatar.DEF.act || "dung", actWin: "chao", actLose: "cui" });
+  const SHOP_DEF = () => ({ blade: "thep", btn: "mac-dinh", card: "mac-dinh", gbg: "khong", monsters: "tay", hammer: "wood", mascot: "gautruc", fruit: "mix", scene: "may", hscene: "auto", unit: "den", rate: "may", back: "mac-dinh", rain: "mac-dinh", seal: "mac-dinh", pcover: "auto", sound: "classic", fx: "spark", ...Avatar.DEF, emo: Avatar.DEF.emo || "ok", emoWin: "cheer", emoLose: "bad", act: Avatar.DEF.act || "dung", actWin: "chao", actLose: "cui" });
   const FX_ICON = { sakura: "wind", "tuyet-roi": "snowflake", "tuyet-son": "snowflake", "dem-sao": "star", "sao-bang": "star", "cuc-quang": "zap", "hoa-diem": "flame", "thien-cung": "cloud", "tay-du": "cloud", "mua-thu": "wind", "mua-dem": "cloud-rain", "sa-mac": "wind", "da-hoi": "flame", bien: "wind", rung: "wind", "hoang-hon": "sun", "thuy-mac": "cloud" };
   const slotName = (sec) => sec.split(/[(:]/)[0].trim();
   const PAGE = 18;
@@ -2553,8 +2553,8 @@
     try {
       const S = Core.S; S.ui = S.ui || {};
       const cur = S.ui.shop || {};
-      if (S.ui.avaAuto || (cur.mascot && cur.mascot !== "wukong") || Object.keys(cur.own || {}).length || (S.xp || 0) >= 200) return;
-      const pool = ["wukong", "bajie", "tangseng", "gautruc", "tho", "cao", "thusinh", "hoathuong", "ngua", "rong"];
+      if (S.ui.avaAuto || (cur.mascot && cur.mascot !== "gautruc") || Object.keys(cur.own || {}).length || (S.xp || 0) >= 200) return;
+      const pool = ["gautruc", "bajie", "tangseng", "gautruc", "tho", "cao", "thusinh", "hoathuong", "ngua", "rong"];
       const pick = pool[Math.floor(Math.random() * pool.length)];
       const sh = S.ui.shop = S.ui.shop || { own: {} }; sh.own = sh.own || {};
       sh.mascot = pick; sh.own["mascot-" + pick] = true; S.ui.avaAuto = pick; Core.save();

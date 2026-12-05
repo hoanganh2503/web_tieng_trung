@@ -208,12 +208,12 @@ const Avatar = (() => {
   const hue = (s) => { let h = 0; for (const ch of String(s || "?")) h = (h * 31 + ch.charCodeAt(0)) % 360; return h; };
 
   // Món đang mặc của chính mình (lấy từ trạng thái cửa hàng)
-  const mine = () => { const s = (Core.S.ui && Core.S.ui.shop) || {}; const o = { mascot: s.mascot || "wukong" }; KEYS.forEach((k) => { o[k] = s[k] || DEF[k]; }); o.emo = s.emo || "ok"; o.act = s.act || "dung"; o.pcover = s.pcover || "auto"; o.vip = myTier(); KEYS.forEach((k) => { const t = vipTier(k, o[k]); if (t && t > o.vip) o[k] = DEF[k]; }); const tn = window.Tint && Tint.forLook ? Tint.forLook(o) : null; if (tn) o.tint = tn; return o; };
+  const mine = () => { const s = (Core.S.ui && Core.S.ui.shop) || {}; const o = { mascot: s.mascot || "gautruc" }; KEYS.forEach((k) => { o[k] = s[k] || DEF[k]; }); o.emo = s.emo || "ok"; o.act = s.act || "dung"; o.pcover = s.pcover || "auto"; o.vip = myTier(); KEYS.forEach((k) => { const t = vipTier(k, o[k]); if (t && t > o.vip) o[k] = DEF[k]; }); const tn = window.Tint && Tint.forLook ? Tint.forLook(o) : null; if (tn) o.tint = tn; return o; };
   const pack = (l) => JSON.stringify([l.mascot, ...KEYS.map((k) => l[k] || DEF[k]), l.emo || "ok", l.act || "dung", +l.vip || 0, l.pcover || "auto", ...(l.tint ? [l.tint] : [])]);
   const unpack = (t) => { try { const a = JSON.parse(t), o = { mascot: a[0] }; KEYS.forEach((k, i) => { o[k] = a[i + 1] || DEF[k]; }); o.emo = a[KEYS.length + 1] || "ok"; o.act = a[KEYS.length + 2] || "dung"; o.vip = +a[KEYS.length + 3] || 0; o.pcover = a[KEYS.length + 4] || "auto"; const tn = a[KEYS.length + 5]; if (tn && typeof tn === "object") o.tint = tn; return o; } catch (e) { return null; } };
 
   function svg(look, nick) {
-    const l = { ...DEF, mascot: "wukong", ...(look || {}) }, id = "av" + ++uid;
+    const l = { ...DEF, mascot: "gautruc", ...(look || {}) }, id = "av" + ++uid;
     const bg = find("pbg", l.pbg)[4] || [`hsl(${hue(nick)} 62% 66%)`, `hsl(${(hue(nick) + 40) % 360} 70% 86%)`];
     const rb = (window.Tint ? Tint.robe(l.robe, find("robe", l.robe)[4], l.tint) : find("robe", l.robe)[4]);
     let face = "";
@@ -261,7 +261,7 @@ const Avatar = (() => {
   const ACTS = ["dung", "chao", "gat", "cui", "vo-tay", "mung", "lac", "nhay", "xoay", "mua"];
   // Toàn thân chibi: đầu to linh vật + thân nhỏ. Mỗi bộ phận (đầu, hai tay) là một nhóm riêng để làm động tác chào, gật đầu, cúi, vỗ tay...
   function full(look, nick) {
-    const l = { ...DEF, mascot: "wukong", ...(look || {}) }, id = "fb" + ++uid, act = ACTS.includes(l.act) ? l.act : "dung";
+    const l = { ...DEF, mascot: "gautruc", ...(look || {}) }, id = "fb" + ++uid, act = ACTS.includes(l.act) ? l.act : "dung";
     const bg = find("pbg", l.pbg)[4] || [`hsl(${hue(nick)} 62% 66%)`, `hsl(${(hue(nick) + 40) % 360} 70% 86%)`];
     const rb = (window.Tint ? Tint.robe(l.robe, find("robe", l.robe)[4], l.tint) : find("robe", l.robe)[4]), skin = SKIN[l.mascot] || "#f6d3a8", dec = rb[4] !== undefined ? rb[4] : BODY_DECOR[l.robe] || "", st = rb[3] || "tunic", legCol = st === "dress" || st === "skirt" ? skin : rb[1];
     const P = `fill="${rb[0]}" stroke="#5a3a22" stroke-width="2.4" stroke-linejoin="round"`;
